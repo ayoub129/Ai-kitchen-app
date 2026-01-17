@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+  
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .plan-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .plan-featured {
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+  }
+</style>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 font-body py-12 lg:py-20">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h1 class="text-5xl lg:text-6xl font-display font-bold text-slate-900 mb-4 tracking-tight">
+        Choose Your Plan
+      </h1>
+      <p class="text-xl text-slate-600 font-light max-w-2xl mx-auto">
+        Select the perfect plan for your kitchen design needs. All plans include monthly billing with automatic renewal.
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <!-- Free Plan -->
+      <div class="plan-card bg-white rounded-3xl shadow-lg border border-slate-200/60 p-8 relative">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-display font-bold text-slate-900 mb-2">Free</h3>
+          <div class="mb-4">
+            <span class="text-4xl font-bold text-slate-900">$0</span>
+            <span class="text-slate-600 font-light">/month</span>
+          </div>
+          <p class="text-sm text-slate-500 font-light">Perfect for trying out</p>
+        </div>
+        
+        <ul class="space-y-4 mb-8">
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">1 AI kitchen design</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Basic design consultation</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-slate-300 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="text-slate-400 font-light line-through">Priority support</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-slate-300 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="text-slate-400 font-light line-through">Design history</span>
+          </li>
+        </ul>
+        
+        <a href="/assistant" class="block w-full px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-semibold text-center transition-all">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Starter Plan -->
+      <div class="plan-card bg-white rounded-3xl shadow-xl border-2 border-purple-200 p-8 relative plan-featured">
+        <div class="absolute top-0 right-0 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-4 py-1.5 rounded-bl-xl rounded-tr-3xl text-xs font-semibold">
+          MOST POPULAR
+        </div>
+        
+        <div class="text-center mb-8 mt-4">
+          <h3 class="text-2xl font-display font-bold text-slate-900 mb-2">Starter</h3>
+          <div class="mb-4">
+            <span class="text-4xl font-bold text-slate-900">$19.99</span>
+            <span class="text-slate-600 font-light">/month</span>
+          </div>
+          <p class="text-sm text-slate-500 font-light">Great for regular use</p>
+        </div>
+        
+        <ul class="space-y-4 mb-8">
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">10 AI designs per month</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Priority support</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Multiple design styles</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Image upload support</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Design history access</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Email support</span>
+          </li>
+        </ul>
+        
+        <a href="/account/subscribe?plan=starter" class="block w-full px-6 py-3.5 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl font-semibold text-center hover:shadow-lg transition-all">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="plan-card bg-white rounded-3xl shadow-lg border border-slate-200/60 p-8 relative">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-display font-bold text-slate-900 mb-2">Premium</h3>
+          <div class="mb-4">
+            <span class="text-4xl font-bold text-slate-900">$39.99</span>
+            <span class="text-slate-600 font-light">/month</span>
+          </div>
+          <p class="text-sm text-slate-500 font-light">For professionals</p>
+        </div>
+        
+        <ul class="space-y-4 mb-8">
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light"><strong>Unlimited</strong> AI designs</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">24/7 Priority support</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">All design styles & materials</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">High-resolution exports</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Advanced customization</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Early access to features</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-slate-700 font-light">Dedicated support channel</span>
+          </li>
+        </ul>
+        
+        <a href="/account/subscribe?plan=premium" class="block w-full px-6 py-3.5 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl font-semibold text-center hover:shadow-lg transition-all">
+          Get Started
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-20 max-w-4xl mx-auto">
+      <h2 class="text-3xl font-display font-bold text-slate-900 text-center mb-12">Frequently Asked Questions</h2>
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/60">
+          <h3 class="text-lg font-semibold text-slate-900 mb-2">How does billing work?</h3>
+          <p class="text-slate-600 font-light">All plans are billed monthly and automatically renew. You can cancel or change your plan at any time from your account page.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/60">
+          <h3 class="text-lg font-semibold text-slate-900 mb-2">Can I upgrade or downgrade?</h3>
+          <p class="text-slate-600 font-light">Yes! Upgrades take effect immediately. Downgrades take effect at the end of your current billing period.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/60">
+          <h3 class="text-lg font-semibold text-slate-900 mb-2">What happens if I cancel?</h3>
+          <p class="text-slate-600 font-light">You'll continue to have access until the end of your billing period. After that, you'll be moved to the free plan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,324 @@
+{
+    "models": [
+        {
+            "id": "straight-shape",
+            "path": "assets/models/straight-kitchen.glb",
+            "base_size": {
+                "x": 4.0,
+                "y": 2.4,
+                "z": 2.0
+            },
+            "preview": "/static/assets/previews/straight.jpg",
+            "customizable_components": [
+                "worktop",
+                "upper_cabinets",
+                "lighting"
+            ],
+            "material_slots": [
+                "countertop",
+                "splashback",
+                "flooring"
+            ],
+            "component_anchors": {
+                "upper_cabinets": {
+                    "position": [
+                        0,
+                        1.8,
+                        0
+                    ],
+                    "height_range": [
+                        0.4,
+                        0.8
+                    ],
+                    "depth_range": [
+                        0.3,
+                        0.6
+                    ],
+                    "compatible_styles": [
+                        "glass_front",
+                        "solid_wood",
+                        "open_shelving"
+                    ]
+                },
+                "lighting": {
+                    "positions": [
+                        {
+                            "type": "spotlight",
+                            "position": [
+                                1.0,
+                                2.2,
+                                0.1
+                            ]
+                        },
+                        {
+                            "type": "pendant",
+                            "position": [
+                                3.0,
+                                2.1,
+                                0.1
+                            ]
+                        }
+                    ],
+                    "wattage_limits": [
+                        20,
+                        50
+                    ]
+                }
+            },
+            "anchor_points": [
+                {
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "type": "wall",
+                    "material_slots": [
+                        "splashback"
+                    ],
+                    "max_length": 4.0
+                }
+            ],
+            "default_materials": {
+                "countertop": "laminate_wood",
+                "splashback": "glass_clear",
+                "flooring": "vinyl_wood"
+            }
+        },
+        {
+            "id": "l-shape",
+            "path": "assets/models/l-shape-kitchen.glb",
+            "base_size": {
+                "x": 3.0,
+                "y": 2.4,
+                "z": 3.0
+            },
+            "preview": "/static/assets/previews/l-shape.jpg",
+            "customizable_components": [
+                "worktop",
+                "cabinet_doors",
+                "backsplash",
+                "handles"
+            ],
+            "material_slots": [
+                "countertop",
+                "wall_tiles",
+                "floor_tiles",
+                "cabinet_front"
+            ],
+            "component_anchors": {
+                "worktop": {
+                    "position": [
+                        0,
+                        0.9,
+                        0
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "scale_range": [
+                        0.8,
+                        1.2
+                    ],
+                    "compatible_variants": [
+                        "granite",
+                        "quartz",
+                        "marble",
+                        "wood"
+                    ]
+                },
+                "backsplash": {
+                    "position": [
+                        0,
+                        1.1,
+                        0.2
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "height_range": [
+                        0.3,
+                        0.6
+                    ],
+                    "compatible_variants": [
+                        "subway",
+                        "mosaic",
+                        "stone",
+                        "glass"
+                    ]
+                }
+            },
+            "anchor_points": [
+                {
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "type": "corner",
+                    "customization_options": {
+                        "cabinet_style": [
+                            "modern",
+                            "classic",
+                            "rustic"
+                        ],
+                        "handle_type": [
+                            "bar",
+                            "knob",
+                            "cup"
+                        ]
+                    }
+                },
+                {
+                    "position": [
+                        3,
+                        0,
+                        0
+                    ],
+                    "type": "wall",
+                    "material_slots": [
+                        "wall_tiles"
+                    ]
+                }
+            ],
+            "default_materials": {
+                "countertop": "granite",
+                "wall_tiles": "subway_white",
+                "floor_tiles": "wood_oak"
+            }
+        },
+        {
+            "id": "u-shape",
+            "path": "assets/models/u-shape-kitchen.glb",
+            "base_size": {
+                "x": 3.5,
+                "y": 2.4,
+                "z": 3.0
+            },
+            "preview": "/static/assets/previews/u-shape.jpg",
+            "customizable_components": [
+                "worktop",
+                "island",
+                "cabinet_doors",
+                "appliances"
+            ],
+            "material_slots": [
+                "countertop",
+                "flooring",
+                "wall_paint"
+            ],
+            "component_anchors": {
+                "island": {
+                    "position": [
+                        1.75,
+                        0,
+                        1.5
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "size_range": {
+                        "length": [
+                            1.0,
+                            2.5
+                        ],
+                        "width": [
+                            0.8,
+                            1.5
+                        ]
+                    },
+                    "compatible_variants": [
+                        "basic",
+                        "storage",
+                        "breakfast_bar"
+                    ]
+                },
+                "appliances": {
+                    "positions": [
+                        {
+                            "type": "oven",
+                            "position": [
+                                0.5,
+                                0.9,
+                                0.2
+                            ]
+                        },
+                        {
+                            "type": "hob",
+                            "position": [
+                                1.75,
+                                0.9,
+                                1.5
+                            ]
+                        }
+                    ],
+                    "compatible_brands": [
+                        "Bosch",
+                        "Siemens",
+                        "Miele"
+                    ]
+                }
+            },
+            "anchor_points": [
+                {
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "type": "corner",
+                    "electrical_outlets": 2,
+                    "plumbing_connections": true
+                }
+            ],
+            "default_materials": {
+                "countertop": "quartz_white",
+                "flooring": "tile_porcelain",
+                "wall_paint": "neutral_grey"
+            }
+        }
+    ],
+    "materials": {
+        "countertop": [
+            {
+                "id": "granite",
+                "preview": "/static/assets/materials/countertop/granite/preview.jpg",
+                "textures": {
+                    "base": "/static/assets/materials/countertop/granite/base.jpg",
+                    "normal": "/static/assets/materials/countertop/granite/normal.jpg",
+                    "roughness": "/static/assets/materials/countertop/granite/roughness.jpg"
+                }
+            }
+        ],
+        "wall_tiles": [
+            {
+                "id": "subway_white",
+                "preview": "/static/assets/materials/wall_tiles/subway_white/preview.jpg",
+                "textures": {
+                    "base": "/static/assets/materials/wall_tiles/subway_white/base.jpg",
+                    "normal": "/static/assets/materials/wall_tiles/subway_white/normal.jpg"
+                }
+            }
+        ]
+    },
+    "components": {
+        "worktop": [
+            {
+                "id": "granite",
+                "model": "/static/assets/components/worktop/granite/model.glb",
+                "preview": "/static/assets/components/worktop/granite/preview.jpg",
+                "compatible_with": [
+                    "l-shape",
+                    "u-shape",
+                    "straight-shape"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,220 @@
+{% extends "base.html" %} {% block content %}
+<section class="min-h-screen bg-gradient-to-br from-[#FBFAF9] via-[#F9F8F6] to-white py-12 lg:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Section -->
+        <div class="text-center mb-16 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] mb-6 shadow-lg">
+                <svg class="w-10 h-10 text-[#76726A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-4 tracking-tight">
+                Terms & Conditions
+            </h1>
+            <div class="flex items-center justify-center gap-2 text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="text-sm font-medium">Last Updated: {{ last_updated }}</p>
+            </div>
+        </div>
+
+        <!-- Main Content Card -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <!-- Content Sections -->
+            <div class="p-8 lg:p-12 space-y-10">
+                <!-- Section 1: Introduction -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            1
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Introduction
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                Welcome to <span class="font-semibold text-gray-900">Kitchen AI Assistant</span>! These Terms & Conditions govern your use of our services.
+                                By accessing or using our platform, you agree to be bound by these terms.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 2: Intellectual Property -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            2
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Intellectual Property
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                All content on this platform, including text, graphics, logos, and software, is the property
+                                of <span class="font-semibold text-gray-900">Kitchen AI Assistant</span> and protected by intellectual property laws.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 3: Payments & Subscriptions -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            3
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Payments & Subscriptions
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                All payments are processed through secure third-party providers. Subscription fees are
+                                non-refundable except as required by law. You may cancel your subscription at any time.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 4: Termination -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            4
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Termination
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                We reserve the right to terminate or suspend access to our service immediately,
+                                without prior notice, for any violation of these terms.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 5: Disclaimer -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            5
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Disclaimer
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                Our service is provided "as is" without warranties of any kind. We do not guarantee
+                                uninterrupted or error-free service.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 6: Governing Law -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            6
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Governing Law
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                These terms shall be governed by applicable laws without regard to
+                                conflict of law provisions.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                <!-- Section 7: Changes to Terms -->
+                <section class="group">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#EBE8E0] to-[#D6D3C8] flex items-center justify-center text-[#76726A] font-bold text-lg shadow-sm group-hover:scale-110 transition-transform duration-300">
+                            7
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                <span class="h-1 w-12 bg-gradient-to-r from-[#EBE8E0] to-transparent rounded-full"></span>
+                                Changes to Terms
+                            </h2>
+                            <p class="text-gray-600 leading-relaxed text-base lg:text-lg">
+                                We may update these Terms & Conditions periodically. Continued use of our services
+                                after changes constitutes acceptance of the new terms.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="bg-gradient-to-r from-[#FBFAF9] to-[#F9F8F6] border-t border-gray-200 px-8 lg:px-12 py-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-[#76726A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-gray-600 text-sm lg:text-base">
+                            Questions about these Terms?
+                        </p>
+                    </div>
+                    <a href="/contact-us" 
+                       class="inline-flex items-center gap-2 px-6 py-3 bg-[#EBE8E0] text-[#76726A] rounded-lg font-medium hover:bg-[#D6D3C8] hover:text-[#5C5952] transition-all duration-300 shadow-sm hover:shadow-md transform hover:-translate-y-0.5">
+                        <span>Contact Us</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fade-in 0.6s ease-out;
+    }
+    
+    section {
+        transition: all 0.3s ease;
+    }
+    
+    section:hover {
+        transform: translateX(4px);
+    }
+</style>
+{% endblock %}

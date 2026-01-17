@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+  
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .premium-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .premium-shadow {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .premium-border {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+  }
+  
+  .chat-message {
+    animation: fadeInUp 0.4s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .selection-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .selection-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 1024px) {
+    .min-h-screen {
+      min-height: auto;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .premium-shadow {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  /* Custom scrollbar for image preview */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+</style>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 font-body">
+  <div class="w-full px-2 sm:px-4 lg:px-6 py-2 sm:py-4 lg:py-6">
+    <div class="flex flex-col lg:flex-row gap-2 sm:gap-4 lg:gap-6 w-full">
+      <!-- Sidebar: Your Selections & History (20% width) -->
+      <div class="w-full lg:w-[20%] order-1 lg:order-1 flex-shrink-0">
+        <div class="bg-white rounded-2xl sm:rounded-3xl premium-shadow border border-slate-200/60 overflow-hidden" style="min-height: 600px; max-height: calc(100vh - 200px);">
+          <!-- Tabs -->
+          <div class="flex border-b border-slate-200/60 bg-slate-50">
+            <button id="selectionsTab" class="flex-1 px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold text-slate-700 border-b-2 border-slate-900 transition-colors hover:bg-slate-100 active-tab">
+              Selections
+            </button>
+            <button id="historyTab" class="flex-1 px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold text-slate-500 border-b-2 border-transparent transition-colors hover:bg-slate-100 hover:text-slate-700">
+              History
+            </button>
+          </div>
+          
+          <!-- Selections Tab Content -->
+          <div id="selectionsTabContent" class="p-4 sm:p-6 lg:p-8 overflow-y-auto" style="max-height: calc(100vh - 300px);">
+            <div class="mb-4 sm:mb-6">
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-1 sm:mb-2">Your Selections</h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-light">Review your design preferences</p>
+            </div>
+            <div id="selectionsDisplay" class="space-y-3 sm:space-y-4">
+              <div class="text-center py-8 sm:py-12">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-full bg-slate-100 flex items-center justify-center">
+                  <svg class="w-6 h-6 sm:w-8 sm:h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm font-light px-4">Your choices will appear here as you answer questions...</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- History Tab Content -->
+          <div id="historyTabContent" class="hidden p-4 sm:p-6 lg:p-8 overflow-y-auto" style="max-height: calc(100vh - 300px);">
+            <div class="mb-4 sm:mb-6">
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-1 sm:mb-2">Design History</h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-light">Your past designs (Starter & Premium)</p>
+            </div>
+            <div id="historyDisplay" class="space-y-3 sm:space-y-4">
+              <div id="historyLoading" class="text-center py-8 sm:py-12">
+                <div class="inline-flex items-center gap-2 text-slate-500">
+                  <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span class="text-sm">Loading history...</span>
+                </div>
+              </div>
+              <div id="historyEmpty" class="hidden text-center py-8 sm:py-12">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-full bg-slate-100 flex items-center justify-center">
+                  <svg class="w-6 h-6 sm:w-8 sm:h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm font-light px-4">No design history yet. Your designs will appear here after generation.</p>
+              </div>
+              <div id="historyError" class="hidden text-center py-8 sm:py-12">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-full bg-red-100 flex items-center justify-center">
+                  <svg class="w-6 h-6 sm:w-8 sm:h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p class="text-red-500 text-xs sm:text-sm font-medium px-4 mb-3">Unable to load history</p>
+                <button onclick="loadHistory()" class="text-xs sm:text-sm text-slate-600 hover:text-slate-900 underline">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Main Chat Interface (80% width on large, full width on mobile) -->
+      <div class="w-full lg:w-[80%] order-2 lg:order-2 flex-shrink-0">
+        <div class="bg-white rounded-2xl sm:rounded-3xl premium-shadow border border-slate-200/60 overflow-hidden flex flex-col" style="min-height: 600px;">
+          <!-- Chat Header -->
+          <div class="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 bg-gradient-to-r from-slate-50 to-white border-b border-slate-200/60">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl premium-gradient flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-lg sm:text-xl font-display font-semibold text-slate-900 truncate">AI Design Assistant</h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-light truncate">Your personal kitchen design consultant</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Messages Container -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 bg-gradient-to-b from-white to-slate-50/30" style="max-height: calc(100vh - 350px);">
+            <!-- Welcome Message -->
+            <div class="flex items-start gap-4 chat-message">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl premium-gradient flex items-center justify-center shadow-md">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div class="flex-1 bg-slate-50 rounded-2xl rounded-tl-sm p-5 border border-slate-200/60 shadow-sm">
+                <p class="text-slate-800 leading-relaxed font-light">
+                  Welcome! I'm your AI Kitchen Design Assistant. I'll guide you through a personalized consultation to understand your vision, preferences, and requirements. Together, we'll create a kitchen design that perfectly matches your style and lifestyle.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="border-t border-slate-200/60 bg-white flex-shrink-0">
+            <div class="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-h-96 overflow-y-auto overflow-x-hidden scrollbar-thin">
+              <!-- Dynamic Input Container -->
+              <div id="inputContainer" class="space-y-5">
+                <!-- This will be populated by JavaScript based on current question -->
+              </div>
+
+              <!-- Image Upload Section -->
+              <div id="imageUploadSection" class="hidden mt-6">
+                <label class="block text-sm font-semibold text-slate-700 mb-3 font-medium">Upload Kitchen Photos</label>
+                <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 sm:p-6 text-center hover:border-slate-400 transition-all duration-300 bg-gradient-to-br from-slate-50 to-white">
+                  <input type="file" id="imageUpload" accept="image/*" multiple class="hidden">
+                  <div id="imagePreview" class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4 max-h-48 overflow-y-auto overflow-x-hidden pr-2 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-slate-100"></div>
+                  <button type="button" onclick="document.getElementById('imageUpload').click()" class="inline-flex items-center gap-3 px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Choose Images
+                  </button>
+                  <p class="text-xs text-slate-500 mt-3 font-light">Upload 1-5 high-quality images of your kitchen</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Loading State -->
+            <div id="loadingState" class="hidden text-center py-8">
+              <div class="space-y-6">
+                <div class="inline-flex items-center gap-3 text-slate-700 mb-6">
+                  <svg class="animate-spin h-6 w-6 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span id="loadingText" class="text-lg font-medium">Preparing your request...</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden shadow-inner">
+                  <div id="progressBar" class="premium-gradient h-2.5 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+                <div class="text-base font-semibold text-slate-700">
+                  <span id="progressPercentage">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden mt-8 px-4 sm:px-6 lg:px-8 pb-8">
+              <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-8 text-center">Your AI-Generated Design</h3>
+                <div id="generatedImages" class="grid grid-cols-1 gap-8">
+                  <!-- Generated images will appear here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/assistant.js"></script>
+<script>
+// Tab switching functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const selectionsTab = document.getElementById('selectionsTab');
+  const historyTab = document.getElementById('historyTab');
+  const selectionsContent = document.getElementById('selectionsTabContent');
+  const historyContent = document.getElementById('historyTabContent');
+  
+  if (selectionsTab && historyTab) {
+    selectionsTab.addEventListener('click', function() {
+      selectionsTab.classList.add('active-tab', 'text-slate-900', 'border-slate-900');
+      selectionsTab.classList.remove('text-slate-500', 'border-transparent');
+      historyTab.classList.remove('active-tab', 'text-slate-900', 'border-slate-900');
+      historyTab.classList.add('text-slate-500', 'border-transparent');
+      selectionsContent.classList.remove('hidden');
+      historyContent.classList.add('hidden');
+    });
+    
+    historyTab.addEventListener('click', function() {
+      historyTab.classList.add('active-tab', 'text-slate-900', 'border-slate-900');
+      historyTab.classList.remove('text-slate-500', 'border-transparent');
+      selectionsTab.classList.remove('active-tab', 'text-slate-900', 'border-slate-900');
+      selectionsTab.classList.add('text-slate-500', 'border-transparent');
+      historyContent.classList.remove('hidden');
+      selectionsContent.classList.add('hidden');
+      loadHistory();
+    });
+  }
+});
+
+// Load design history
+async function loadHistory() {
+  const historyDisplay = document.getElementById('historyDisplay');
+  const historyLoading = document.getElementById('historyLoading');
+  const historyEmpty = document.getElementById('historyEmpty');
+  const historyError = document.getElementById('historyError');
+  
+  if (!historyDisplay) return;
+  
+  // Show loading
+  historyLoading.classList.remove('hidden');
+  historyEmpty.classList.add('hidden');
+  historyError.classList.add('hidden');
+  
+  try {
+    const response = await fetch('/api/assistant/history', {
+      credentials: 'include'
+    });
+    
+    if (response.status === 403) {
+      // User doesn't have access (Free plan)
+      historyLoading.classList.add('hidden');
+      historyDisplay.innerHTML = `
+        <div class="text-center py-8 sm:py-12">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-full bg-amber-100 flex items-center justify-center">
+            <svg class="w-6 h-6 sm:w-8 sm:h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <p class="text-amber-700 text-xs sm:text-sm font-medium px-4 mb-3">Design history is only available for Starter and Premium plans</p>
+          <a href="/pricing" class="inline-block text-xs sm:text-sm text-white bg-gradient-to-r from-purple-600 to-blue-600 px-4 py-2 rounded-lg hover:shadow-lg transition-all">
+            Upgrade Now
+          </a>
+        </div>
+      `;
+      return;
+    }
+    
+    if (!response.ok) {
+      throw new Error('Failed to load history');
+    }
+    
+    const data = await response.json();
+    historyLoading.classList.add('hidden');
+    
+    if (!data.history || data.history.length === 0) {
+      historyEmpty.classList.remove('hidden');
+      return;
+    }
+    
+    // Display history
+    historyDisplay.innerHTML = data.history.map(item => {
+      const date = new Date(item.created_at);
+      const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const imageUrls = Array.isArray(item.image_urls) ? item.image_urls : JSON.parse(item.image_urls || '[]');
+      const firstImage = imageUrls[0] || '/static/assets/images/placeholder.jpg';
+      
+      return `
+        <div class="bg-slate-50 rounded-xl p-3 sm:p-4 border border-slate-200 hover:border-slate-300 transition-all">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm sm:text-base font-semibold text-slate-900 truncate">${item.design_name || `Design ${item.id}`}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${dateStr}</p>
+            </div>
+            <button onclick="deleteHistoryItem(${item.id})" class="text-slate-400 hover:text-red-500 transition-colors flex-shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-2">
+            ${imageUrls.slice(0, 3).map(url => `
+              <img src="${url}" alt="Design" class="w-full h-20 sm:h-24 object-cover rounded-lg border border-slate-200">
+            `).join('')}
+          </div>
+          ${imageUrls.length > 3 ? `<p class="text-xs text-slate-500 text-center mt-1">+${imageUrls.length - 3} more</p>` : ''}
+        </div>
+      `;
+    }).join('');
+    
+  } catch (error) {
+    console.error('Error loading history:', error);
+    historyLoading.classList.add('hidden');
+    historyError.classList.remove('hidden');
+  }
+}
+
+// Delete history item
+async function deleteHistoryItem(id) {
+  if (!confirm('Are you sure you want to delete this design?')) {
+    return;
+  }
+  
+  try {
+    const response = await fetch(`/api/assistant/history/${id}`, {
+      method: 'DELETE',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      loadHistory(); // Reload history
+    } else {
+      alert('Failed to delete design');
+    }
+  } catch (error) {
+    console.error('Error deleting history item:', error);
+    alert('An error occurred while deleting');
+  }
+}
+</script>
+<style>
+.active-tab {
+  color: #0f172a !important;
+  border-bottom-color: #0f172a !important;
+}
+</style>
+{% endblock %}
