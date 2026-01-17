@@ -27,31 +27,20 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 GENERATED_DIR = Path("static/generated")
 GENERATED_DIR.mkdir(parents=True, exist_ok=True)
 
-def write_log(message: str):
-    """Write directly to log file as backup"""
-    try:
-        with open(LOG_FILE, "a", encoding="utf-8") as f:
-            from datetime import datetime
-            f.write(f"[{datetime.now().isoformat()}] {message}\n")
-            f.flush()
-    except Exception as e:
-        print(f"Failed to write to log file: {e}")
 
 @router.get("/test")
 async def test_endpoint(request: Request):
     """Test endpoint to verify routing works"""
-    print("=== TEST ENDPOINT CALLED ===", file=sys.stderr, flush=True)
     return {"status": "ok", "message": "Assistant router is working"}
 
 @router.post("/test-post")
 async def test_post_endpoint(request: Request):
     """Test POST endpoint to verify routing works"""
-    print("=== TEST POST ENDPOINT CALLED ===", file=sys.stderr, flush=True)
     try:
         form = await request.form()
-        write_log(f"Form keys: {list(form.keys())}")
+f"Form keys: {list(form.keys())}")
     except Exception as e:
-        write_log(f"Error reading form: {e}")
+f"Error reading form: {e}")
     return {"status": "ok", "message": "Assistant POST router is working"}
 
 @router.post("/generate")
@@ -66,17 +55,14 @@ async def generate_images(
     - Free plan: IP-based, 1 use only
     - Paid plans: Account-based, feature limits
     """
-    write_log("=" * 80)
-    write_log("=== /api/assistant/generate ENDPOINT CALLED ===")
-    write_log("=" * 80)
+"=" * 80)
+"=== /api/assistant/generate ENDPOINT CALLED ===")
+"=" * 80)
     
     # Log that we've reached the endpoint
-    print("=" * 80, file=sys.stderr)
-    print("=== /api/assistant/generate ENDPOINT CALLED ===", file=sys.stderr)
-    print("=" * 80, file=sys.stderr)
     
     try:
-        write_log("Step 1: Checking authentication and access control...")
+"Step 1: Checking authentication and access control...")
         
         # Get client IP
         client_ip = request.client.host
@@ -86,32 +72,32 @@ async def generate_images(
         # Get current user
         current_user = None
         if "access_token" in request.cookies:
-            write_log("Access token found in cookies")
+"Access token found in cookies")
             token = request.cookies["access_token"].replace("Bearer ", "")
             try:
                 payload = tokens.verify_token(token)
                 user_email = payload.get("sub")
-                write_log(f"Token verified for user: {user_email}")
+f"Token verified for user: {user_email}")
                 current_user = db.query(model.User).filter(model.User.email == user_email).first()
                 if current_user:
-                    write_log(f"User found in database: {current_user.email} (ID: {current_user.id})")
+f"User found in database: {current_user.email} (ID: {current_user.id})")
                 else:
-                    write_log(f"User not found in database: {user_email}")
+f"User not found in database: {user_email}")
             except Exception as e:
-                write_log(f"Token verification failed: {e}")
+f"Token verification failed: {e}")
                 import traceback
-                write_log(traceback.format_exc())
+traceback.format_exc())
         else:
-            write_log("No access_token in cookies")
+"No access_token in cookies")
 
         # Access Control Logic
         if not current_user:
             # Free plan - IP-based access control
-            write_log(f"Free plan access check for IP: {client_ip}")
+f"Free plan access check for IP: {client_ip}")
             
             has_access, message = check_free_trial_access(client_ip, db)
             if not has_access:
-                write_log(f"Access denied: {message}")
+f"Access denied: {message}")
                 return JSONResponse(
                     status_code=403,
                     content={
@@ -124,14 +110,14 @@ async def generate_images(
             
             # Record usage before proceeding
             record_free_trial_usage(client_ip, db)
-            write_log("Free trial usage recorded")
+"Free trial usage recorded")
         else:
             # Paid plan - Account-based access control
-            write_log(f"Paid plan access check for user: {current_user.email}")
+f"Paid plan access check for user: {current_user.email}")
             
             has_access, message, usage_info = check_user_subscription_access(current_user, db)
             if not has_access:
-                write_log(f"Access denied: {message}")
+f"Access denied: {message}")
                 return JSONResponse(
                     status_code=403,
                     content={
@@ -143,7 +129,7 @@ async def generate_images(
                     }
                 )
             
-            write_log(f"Access granted. Usage info: {usage_info}")
+f"Access granted. Usage info: {usage_info}")
             
             # Record usage in audit log
             from models.model import AuditLog
@@ -156,78 +142,74 @@ async def generate_images(
             db.add(audit_log)
             db.commit()
 
-        write_log("Step 2: Parsing form data...")
+"Step 2: Parsing form data...")
         # Parse form data for selections
         form = await request.form()
         form_keys = list(form.keys())
-        write_log(f"Form keys: {form_keys}")
+f"Form keys: {form_keys}")
         selections_json = form.get("selections")
         if not selections_json:
-            write_log("No selections provided in form data")
+"No selections provided in form data")
             raise HTTPException(status_code=400, detail="No selections provided")
         
-        write_log(f"Selections JSON received (length: {len(selections_json)})")
+f"Selections JSON received (length: {len(selections_json)})")
         try:
             selections = json.loads(selections_json)
-            write_log(f"Selections parsed successfully: {selections}")
+f"Selections parsed successfully: {selections}")
         except json.JSONDecodeError as e:
-            write_log(f"JSON decode error: {e}")
-            write_log(f"Raw selections: {selections_json[:200]}...")
+f"JSON decode error: {e}")
+f"Raw selections: {selections_json[:200]}...")
             raise HTTPException(status_code=400, detail="Invalid selections format")
         
-        write_log("Step 3: Handling uploaded images...")
+"Step 3: Handling uploaded images...")
         # Handle uploaded images
         uploaded_files = []
         if images:
-            write_log(f"Received {len(images)} image(s)")
+f"Received {len(images)} image(s)")
             for idx, file in enumerate(images):
                 if file and file.filename:
-                    write_log(f"Processing image {idx+1}: {file.filename}")
+f"Processing image {idx+1}: {file.filename}")
                     try:
                         file_id = str(uuid.uuid4())
                         file_ext = os.path.splitext(file.filename)[1] or '.jpg'
                         file_path = UPLOAD_DIR / f"{file_id}{file_ext}"
                         
-                        write_log(f"Saving to: {file_path}")
-                        logger.info(f"Saving to: {file_path}")
+f"Saving to: {file_path}")
                         content = await file.read()
-                        write_log(f"File size: {len(content)} bytes")
-                        logger.info(f"File size: {len(content)} bytes")
+f"File size: {len(content)} bytes")
                         with open(file_path, "wb") as f:
                             f.write(content)
-                        write_log(f"File saved successfully: {file_path}")
-                        logger.info(f"File saved successfully: {file_path}")
                         
                         uploaded_files.append({
                             "id": file_id,
                             "path": str(file_path),
                             "url": f"/static/uploads/{file_id}{file_ext}"
                         })
-                        write_log(f"Image {idx+1} added to uploaded_files list")
+f"Image {idx+1} added to uploaded_files list")
                     except Exception as e:
-                        write_log(f"Error saving file {file.filename}: {e}")
+f"Error saving file {file.filename}: {e}")
                         import traceback
-                        write_log(traceback.format_exc())
+traceback.format_exc())
                         continue
                 else:
-                    write_log(f"Image {idx+1} is None or has no filename")
+f"Image {idx+1} is None or has no filename")
         else:
-            write_log("No images provided")
+"No images provided")
 
-        write_log(f"Total uploaded files: {len(uploaded_files)}")
+f"Total uploaded files: {len(uploaded_files)}")
 
-        write_log("Step 4: Building prompt...")
+"Step 4: Building prompt...")
         # Generate prompt for AI
         prompt = build_prompt(selections, uploaded_files)
-        write_log(f"Prompt built (length: {len(prompt)} characters)")
+f"Prompt built (length: {len(prompt)} characters)")
         
-        write_log("Step 5: Calling generate_ai_images...")
+"Step 5: Calling generate_ai_images...")
         # Generate images using AI
         user_id = current_user.id if current_user else None
         generated_images = await generate_ai_images(prompt, uploaded_files, user_id)
-        write_log(f"Generated {len(generated_images)} image(s)")
+f"Generated {len(generated_images)} image(s)")
         
-        write_log("Step 6: Returning success response")
+"Step 6: Returning success response")
         # Save to design history if user has Starter or Premium plan
         if current_user:
             try:
@@ -244,9 +226,9 @@ async def generate_images(
                     )
                     db.add(design_history)
                     db.commit()
-                    write_log(f"Design saved to history for user {current_user.id}")
+f"Design saved to history for user {current_user.id}")
             except Exception as e:
-                write_log(f"Error saving design history: {e}")
+f"Error saving design history: {e}")
                 # Don't fail the request if history save fails
                 db.rollback()
         
@@ -262,9 +244,9 @@ async def generate_images(
     except Exception as e:
         import traceback
         error_trace = traceback.format_exc()
-        write_log(f"ERROR in /api/assistant/generate:")
-        write_log(f"Error message: {str(e)}")
-        write_log(f"Full traceback:\n{error_trace}")
+f"ERROR in /api/assistant/generate:")
+f"Error message: {str(e)}")
+f"Full traceback:\n{error_trace}")
         # Return error details to help debug
         error_message = str(e)
         raise HTTPException(
@@ -312,7 +294,7 @@ def convert_image_to_supported_format(image_path: Path) -> Path:
             return image_path
         
         # Convert to JPEG (most compatible)
-        write_log(f"Converting image from {mime_type} to JPEG")
+f"Converting image from {mime_type} to JPEG")
         
         img = Image.open(image_path)
         # Convert RGBA to RGB if necessary (JPEG doesn't support transparency)
@@ -328,17 +310,15 @@ def convert_image_to_supported_format(image_path: Path) -> Path:
         # Create new path with .jpg extension
         converted_path = image_path.with_suffix('.jpg')
         img.save(converted_path, 'JPEG', quality=95)
-        write_log(f"Converted image saved to: {converted_path}")
+f"Converted image saved to: {converted_path}")
         
         return converted_path
     except ImportError:
-        write_log("PIL/Pillow not available, cannot convert image format")
+"PIL/Pillow not available, cannot convert image format")
         return image_path
     except Exception as e:
-        logger.error(f"Error converting image: {e}")
-        write_log(f"Error converting image: {e}")
+f"Error converting image: {e}")
         import traceback
-        logger.error(traceback.format_exc())
         return image_path
 
 
@@ -348,12 +328,9 @@ async def generate_ai_images(prompt: str, uploaded_files: List[dict], user_id: O
     Sends user selections and uploaded images to AI for generation
     user_id is None for free plan users
     """
-    write_log("=" * 80)
-    write_log("=== generate_ai_images() CALLED ===")
-    write_log(f"User ID: {user_id or 'Free User'}, Prompt length: {len(prompt)}, Files: {len(uploaded_files)}")
-    logger.info("=" * 80)
-    logger.info("=== generate_ai_images() CALLED ===")
-    logger.info(f"User ID: {user_id or 'Free User'}, Prompt length: {len(prompt)}, Files: {len(uploaded_files)}")
+"=" * 80)
+"=== generate_ai_images() CALLED ===")
+f"User ID: {user_id or 'Free User'}, Prompt length: {len(prompt)}, Files: {len(uploaded_files)}")
     
     generated_urls = []
     
@@ -363,27 +340,21 @@ async def generate_ai_images(prompt: str, uploaded_files: List[dict], user_id: O
     banana_api_key = os.getenv("BANANA_API_KEY")
     
     # Debug: Log API key status (without exposing the key)
-    write_log("=== AI Generation Debug ===")
-    logger.info("=== AI Generation Debug ===")
+"=== AI Generation Debug ===")
     if openai_api_key:
-        write_log(f"✓ OpenAI API key found: {openai_api_key[:15]}... (length: {len(openai_api_key)})")
-        logger.info(f"✓ OpenAI API key found: {openai_api_key[:15]}... (length: {len(openai_api_key)})")
+f"✓ OpenAI API key found: {openai_api_key[:15]}... (length: {len(openai_api_key)})")
     else:
-        write_log("✗ WARNING: OPENAI_API_KEY not found in environment")
-        logger.warning("✗ WARNING: OPENAI_API_KEY not found in environment")
+"✗ WARNING: OPENAI_API_KEY not found in environment")
         openai_vars = [k for k in os.environ.keys() if 'OPENAI' in k.upper()]
-        write_log(f"Available env vars with 'OPENAI': {openai_vars}")
-        logger.warning(f"Available env vars with 'OPENAI': {openai_vars}")
+f"Available env vars with 'OPENAI': {openai_vars}")
         # Try to read from systemd environment
         import subprocess
         try:
             result = subprocess.run(['systemctl', 'show', 'fastapi.service', '--property=Environment'], 
                                   capture_output=True, text=True)
-            write_log(f"Systemd Environment: {result.stdout}")
-            logger.warning(f"Systemd Environment: {result.stdout}")
+f"Systemd Environment: {result.stdout}")
         except Exception as e:
-            write_log(f"Could not read systemd env: {e}")
-            logger.warning(f"Could not read systemd env: {e}")
+f"Could not read systemd env: {e}")
     
     # Convert images to supported formats before sending to AI
     converted_files = []
@@ -397,29 +368,23 @@ async def generate_ai_images(prompt: str, uploaded_files: List[dict], user_id: O
     # Try OpenAI first, then Gemini, then Banana
     try:
         if openai_api_key:
-            write_log("Attempting to generate with OpenAI...")
-            logger.info("Attempting to generate with OpenAI...")
+"Attempting to generate with OpenAI...")
             generated_urls = await generate_with_openai(prompt, converted_files, openai_api_key)
         elif gemini_api_key:
-            write_log("Attempting to generate with Gemini...")
-            logger.info("Attempting to generate with Gemini...")
+"Attempting to generate with Gemini...")
             generated_urls = await generate_with_gemini(prompt, converted_files, gemini_api_key)
         elif banana_api_key:
-            write_log("Attempting to generate with Banana...")
-            logger.info("Attempting to generate with Banana...")
+"Attempting to generate with Banana...")
             generated_urls = await generate_with_banana(prompt, converted_files, banana_api_key)
         else:
             # Fallback to placeholder if no API keys
-            write_log("No AI API keys found, using placeholder images")
-            logger.warning("No AI API keys found, using placeholder images")
+"No AI API keys found, using placeholder images")
             generated_urls = await create_placeholder_images(uploaded_files)
     except Exception as e:
-        write_log(f"Error generating images with AI: {e}")
-        logger.error(f"Error generating images with AI: {e}")
+f"Error generating images with AI: {e}")
         import traceback
         error_trace = traceback.format_exc()
-        write_log(f"Full traceback:\n{error_trace}")
-        logger.error(f"Full traceback:\n{error_trace}")
+f"Full traceback:\n{error_trace}")
         # Re-raise the error instead of silently falling back to placeholders
         # This allows the frontend to show the actual error message
         raise HTTPException(
@@ -427,8 +392,7 @@ async def generate_ai_images(prompt: str, uploaded_files: List[dict], user_id: O
             detail=f"Failed to generate images: {str(e)}. Please try again with a different image format (JPEG, PNG, or WebP)."
         )
     
-    write_log(f"Returning {len(generated_urls)} generated image(s)")
-    logger.info(f"Returning {len(generated_urls)} generated image(s)")
+f"Returning {len(generated_urls)} generated image(s)")
     return generated_urls
 
 
@@ -445,16 +409,12 @@ async def generate_with_openai(prompt: str, uploaded_files: List[dict], api_key:
         project_id = os.getenv("OPENAI_PROJECT_ID")
         if api_key.startswith("sk-proj-"):
             if project_id:
-                logger.info(f"Using project-based API key with project ID")
                 client = AsyncOpenAI(api_key=api_key, project=project_id, timeout=120.0)
             else:
-                logger.warning("WARNING: Project API key detected but OPENAI_PROJECT_ID not set")
-                logger.warning("Attempting without project ID (may fail)")
                 client = AsyncOpenAI(api_key=api_key, timeout=120.0)
         else:
             client = AsyncOpenAI(api_key=api_key, timeout=120.0)
         
-        logger.info("OpenAI async client initialized successfully")
         
         generated_urls = []
         
@@ -489,20 +449,14 @@ The design should be realistic, well-lit, and showcase modern kitchen aesthetics
                 # Convert to Path object - the library will handle file reading and MIME type detection
                 path_obj = Path(image_path)
                 image_files.append(path_obj)
-                logger.info(f"Prepared image file: {image_path} (mime: {mime_type})")
             
             # Use OpenAI image edit endpoint with GPT Image model
             if image_files:
-                logger.info(f"Calling OpenAI images.edit with {len(image_files)} image(s)")
-                logger.info(f"Model: gpt-image-1.5")
-                logger.info(f"Prompt length: {len(enhanced_prompt)} characters")
-                logger.info(f"Prompt preview: {enhanced_prompt[:150]}...")
                 
                 try:
                     # Call the API asynchronously
                     # Pass Path objects directly - the library handles file reading and MIME type detection
                     # For single image, pass the Path; for multiple, pass as list
-                    logger.info("Making OpenAI API call (async)...")
                     result = await client.images.edit(
                         model="gpt-image-1.5",
                         image=image_files[0] if len(image_files) == 1 else image_files,
@@ -510,36 +464,25 @@ The design should be realistic, well-lit, and showcase modern kitchen aesthetics
                         timeout=120.0,
                         n=1  # Generate only 1 image
                     )
-                    logger.info("✓ OpenAI API call successful!")
-                    logger.info(f"Response type: {type(result)}")
                 except Exception as api_error:
                     error_type = type(api_error).__name__
                     error_msg = str(api_error)
-                    logger.error(f"✗ OpenAI API error: {error_type}")
-                    logger.error(f"Error message: {error_msg}")
                     
                     # Try to get more error details
                     if hasattr(api_error, 'response'):
                         try:
                             if hasattr(api_error.response, 'json'):
                                 error_body = await api_error.response.json()
-                                logger.error(f"API Error Response (JSON): {error_body}")
                             elif hasattr(api_error.response, 'text'):
                                 error_text = await api_error.response.text()
-                                logger.error(f"API Error Response (text): {error_text}")
                             else:
-                                logger.error(f"API Response (raw): {api_error.response}")
                         except Exception as e:
-                            logger.error(f"Could not parse error response: {e}")
                     
                     if hasattr(api_error, 'body'):
-                        logger.error(f"Error body: {api_error.body}")
                     if hasattr(api_error, 'status_code'):
-                        logger.error(f"HTTP Status: {api_error.status_code}")
                     
                     # Log full traceback
                     import traceback
-                    logger.error(f"Full traceback:\n{traceback.format_exc()}")
                     
                     # Re-raise with more context
                     raise Exception(f"OpenAI API Error ({error_type}): {error_msg}") from api_error
@@ -581,7 +524,6 @@ The design should be realistic, well-lit, and showcase modern kitchen aesthetics
                 image_bytes = base64.b64decode(image_base64)
             elif hasattr(result.data[0], 'url') and result.data[0].url:
                 # If URL is returned instead, download it
-                logger.info("Downloading image from URL...")
                 import aiohttp
                 async with aiohttp.ClientSession() as session:
                     async with session.get(result.data[0].url) as resp:
@@ -610,21 +552,16 @@ The design should be realistic, well-lit, and showcase modern kitchen aesthetics
             return generated_urls
             
         except Exception as e:
-            logger.error(f"Error generating image with OpenAI: {e}")
             import traceback
             error_trace = traceback.format_exc()
-            logger.error(f"Full traceback:\n{error_trace}")
             # Fallback to placeholder
             return await create_placeholder_images(uploaded_files)
         
     except ImportError:
-        logger.error("OpenAI library not installed. Install with: pip install openai")
         return await create_placeholder_images(uploaded_files)
     except Exception as e:
-        logger.error(f"OpenAI generation error: {e}")
         import traceback
         error_trace = traceback.format_exc()
-        logger.error(f"Full traceback:\n{error_trace}")
         return await create_placeholder_images(uploaded_files)
 
 
@@ -805,7 +742,6 @@ async def get_design_history(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error getting design history: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Failed to retrieve design history")
 
 @router.delete("/history/{history_id}")
@@ -852,7 +788,6 @@ async def delete_design_history(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error deleting design history: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Failed to delete design")
 
 async def create_single_placeholder(image_path: Path, design_num: int):
